@@ -1,6 +1,8 @@
 # Obsidian-Sync-Backup
 
-为 Apple 生态系统（macOS 和 iOS）用户打造的 Obsidian 同步与备份解决方案。本方案使用 iCloud 进行同步，并利用 Git 在 macOS 上进行版本控制和备份。** 注意：** 此方案仅适用于 macOS，不支持 Windows、Linux、Android，甚至不提供 iOS 上的持续备份。它利用 macOS 内置工具实现自动化。
+为 Apple 生态系统（macOS 和 iOS）用户打造的 Obsidian 同步与备份解决方案。本方案使用 iCloud 进行同步，并利用 Git 在 macOS 上进行版本控制和备份。
+
+**注意：** 此方案仅适用于 macOS，不支持 Windows、Linux、Android，甚至不提供 iOS 上的持续备份。它利用 macOS 内置工具实现自动化。
 
 [English](README.md)
 
@@ -12,9 +14,9 @@ Obsidian 官方同步服务价格较高，而社区插件如 Remotely Save 速�
 
 本方案采用双层架构来确保同步和备份的可靠性：
 
-1. ** 主同步层 **：使用 iCloud 在 Apple 设备间进行实时同步。充分利用 macOS 15 和 iOS 18 引入的 "保持下载"（Keep Downloaded）功能，提高同步稳定性。
+1. **主同步层**：使用 iCloud 在 Apple 设备间进行实时同步。充分利用 macOS 15 和 iOS 18 引入的 "保持下载"（Keep Downloaded）功能，提高同步稳定性。
 
-2. ** 备份层 **：利用 macOS 系统工具维护版本化备份：
+2. **备份层**：利用 macOS 系统工具维护版本化备份：
     1. ** `launchd` 监控本地 iCloud Drive 中的 Obsidian 库文件夹，一旦检测到更改：
     2. `rsync` 将更改镜像到 iCloud Drive 之外的辅助位置。这可以防止 Git 直接与 iCloud 交互，避免可能出现的问题。
     3. 另一个 `launchd` 作业监控辅助位置。检测到更改后，脚本将触发 Git 提交，创建版本备份。
