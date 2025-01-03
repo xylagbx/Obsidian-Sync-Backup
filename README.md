@@ -1,6 +1,8 @@
 # Obsidian-Sync-Backup
 
-A robust synchronization and backup solution for Obsidian users in the Apple ecosystem (macOS and iOS). This solution provides a robust sync and backup strategy for your Obsidian vault using iCloud for synchronization and Git for version control. **Note:** This solution is designed for macOS only and does not support Windows, Linux, Android, or even consistent backups on iOS.  It leverages built-in macOS tools for automation.
+A robust synchronization and backup solution for Obsidian users in the Apple ecosystem (macOS and iOS). This solution provides a robust sync and backup strategy for your Obsidian vault using iCloud for synchronization and Git for version control. 
+
+**Note:** This solution is designed for macOS only and does not support Windows, Linux, Android, or even consistent backups on iOS.  It leverages built-in macOS tools for automation.
 
 [中文](README_zh.md)
 
