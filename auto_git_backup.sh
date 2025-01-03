@@ -1,6 +1,4 @@
-#!/bin/bash
-
-/usr/bin/rsync -a --delete --exclude={'.obsidian','.git','deletedFiles.txt','auto_git_backup.sh','.gitignore'} '/Users/username/Library/Mobile Documents/iCloud~md~obsidian/Documents/ObsidianVaultName' /Users/username
+# /usr/bin/rsync -a --delete --exclude={'.obsidian','.git','deletedFiles.txt','auto_git_backup.sh','.gitignore'} '/Users/username/Library/Mobile Documents/iCloud~md~obsidian/Documents/ObsidianVaultName' /Users/username
 
 basepath=$(cd `dirname $0`; pwd)
 cd  $basepath

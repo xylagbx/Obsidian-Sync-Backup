@@ -15,7 +15,7 @@
     <!-- 运行的命令 -->
     <key>ProgramArguments</key>
     <array>
-      <string>/bin/bash</string>
+      <string>/bin/zsh</string>
       <string>/Users/username/ObsidianVaultName/auto_git_backup.sh</string>
     </array>
 
