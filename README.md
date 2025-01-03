@@ -14,9 +14,9 @@ Obsidian's official Sync service can be expensive. Community plugins like Remote
 
 The solution implements a dual-layer approach to ensure both synchronization and backup:
 
-1. **Primary Sync Layer**: Utilizes iCloud for real-time synchronization across Apple devices. Leverages the "Keep Downloaded" feature introduced in macOS 15 and iOS 18 for improved sync reliability.
+1. **Primary Sync Layer:** Utilizes iCloud for real-time synchronization across Apple devices. Leverages the "Keep Downloaded" feature introduced in macOS 15 and iOS 18 for improved sync reliability.
 
-2. **Backup Layer**: Employs macOS system tools to maintain a versioned backup:
+2. **Backup Layer:** Employs macOS system tools to maintain a versioned backup:
 	1. `launchd` monitors your local iCloud Drive Obsidian vault folder for changes. When changes are detected:
 	2. `rsync` mirrors the changes to a secondary location outside of iCloud Drive. This prevents Git from directly interacting with iCloud, which can cause issues.
 	3. A separate `launchd` job monitors the secondary location. When changes are detected, a script triggers a Git commit, creating a versioned backup.
@@ -43,12 +43,14 @@ The solution implements a dual-layer approach to ensure both synchronization and
 	* Select "Keep Downloaded". This ensures all files are locally available.
 
 4. **Load Launch Agents:**
+
 	```sh
 	launchctl load ~/Library/LaunchAgents/com.username.ObsidianGit.plist
 	launchctl load ~/Library/LaunchAgents/com.username.ObsidianRsync.plist
 	```
 
 5. **Verify Launch Agents are Running:**
+
 	```sh
 	launchctl list | grep com.username.ObsidianGit
 	launchctl list | grep com.username.ObsidianRsync
@@ -56,6 +58,7 @@ The solution implements a dual-layer approach to ensure both synchronization and
 6. **Troubleshooting**
 
 To stop the backup services:
+
 ```sh
 launchctl unload ~/Library/LaunchAgents/com.username.ObsidianGit.plist
 launchctl unload ~/Library/LaunchAgents/com.username.ObsidianRsync.plist
@@ -79,4 +82,4 @@ This is a personal solution and may not be suitable for all users. Use at your o
 
 ## License
 
-Obsidian Sync Backup is licensed under the AGPL V3.0 license - please refer to [LICENSE] (./LICENSE) for more information.
+Obsidian Sync Backup is licensed under the AGPL V3.0 license - please refer to [LICENSE] (https://github.com/xylagbx/Obsidian-Sync-Backup/blob/main/LICENSE) for more information.
