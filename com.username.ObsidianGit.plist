@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <!-- 唯一标识符 -->
+    <key>Label</key>
+    <string>com.username.ObsidianGit</string>
+
+    <!-- 监控的文件路径 -->
+    <key>WatchPaths</key>
+    <array>
+      <string>/Users/username/ObsidianVaultName</string>
+    </array>
+
+    <!-- 运行的命令 -->
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/bash</string>
+      <string>/Users/username/ObsidianVaultName/auto_git_backup.sh</string>
+    </array>
+
+    <!-- 日志路径 -->
+    <key>StandardOutPath</key>
+    <string>/Users/username/Library/Logs/obsidian_git.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/username/Library/Logs/obsidian_git_error.log</string>
+  </dict>
+</plist>
