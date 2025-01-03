@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <!-- 唯一标识符 -->
+    <key>Label</key>
+    <string>com.username.ObsidianRsync</string>
+
+    <!-- 监控的文件路径 -->
+    <key>WatchPaths</key>
+    <array>
+      <string>/Users/username/Library/Mobile Documents/iCloud~md~obsidian/Documents/ObsidianVaultName</string>
+    </array>
+
+    <!-- 运行的命令 -->
+    <key>ProgramArguments</key>
+    <array>
+      <string>/usr/bin/rsync</string>
+      <string>-a</string>
+      <string>--delete</string>
+      <string>--exclude=.obsidian</string>
+      <string>--exclude=.git</string>
+      <string>--exclude=deletedFiles.txt</string>
+      <string>--exclude=auto_git_backup.sh</string>
+      <string>--exclude=.gitignore</string>
+      <string>/Users/username/Library/Mobile Documents/iCloud~md~obsidian/Documents/ObsidianVaultName</string>
+      <string>/Users/username</string>
+    </array>
+
+    <!-- 日志路径 -->
+    <key>StandardOutPath</key>
+    <string>/Users/username/Library/Logs/obsidian_rsync.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/username/Library/Logs/obsidian_rsync_error.log</string>
+  </dict>
+</plist>
