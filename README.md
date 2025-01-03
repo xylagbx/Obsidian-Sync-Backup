@@ -82,4 +82,4 @@ This is a personal solution and may not be suitable for all users. Use at your o
 
 ## License
 
-Obsidian Sync Backup is licensed under the AGPL V3.0 license - please refer to [LICENSE] (https://github.com/xylagbx/Obsidian-Sync-Backup/blob/main/LICENSE) for more information.
+Obsidian Sync Backup is licensed under the AGPL V3.0 license - please refer to [LICENSE](LICENSE) for more information.
