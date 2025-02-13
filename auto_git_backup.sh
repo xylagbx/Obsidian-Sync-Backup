@@ -4,8 +4,8 @@ basepath=$(cd `dirname $0`; pwd)
 cd  $basepath
 
 ctime=$(date +"%Y-%m-%d %H:%M:%S")
-status=$(git status --porcelain)
-deleted=$(echo "${status}" | grep -E 'D ')
+git_status=$(git status --porcelain)
+deleted=$(echo "${git_status}" | grep -E 'D ')
 
 if [ ${#deleted} != 0 ]
 then
@@ -17,7 +17,7 @@ then
 fi
 
 commit_message="Auto backup: ${ctime}"
-commit_message+=$'\n'${status}
+commit_message+=$'\n'${git_status}
 
 git add .
 git commit -m "${commit_message}"
